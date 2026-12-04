@@ -65,9 +65,13 @@ footer{padding:28px 0;color:var(--mute);font-size:14px}
 @media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stack{height:min(560px,120vw)}}
 @media(max-width:560px){.steps,.facts{grid-template-columns:minmax(0,1fr)}nav{gap:14px}}
 </style>
+<link rel="stylesheet" href="fx.css">
+<script>window.FX_CFG={"shader": {"on": true, "style": "liquid", "speed": 0.6, "mouse": 0.7, "c1": "#ffd23f", "c2": "#ffb12e", "c3": "#ff7a59"}, "grain": {"on": true, "amount": 0.06}, "cursor": {"on": true, "style": "ring", "size": 36, "color": "#15141a"}, "sparks": {"on": true, "count": 16, "colors": "#ffd23f,#ff4d5e,#4dd2ff,#15141a"}, "magnetic": {"on": true, "strength": 0.35}, "tilt": {"on": true, "max": 10}, "reveal": {"on": true, "style": "rise", "duration": 0.8, "stagger": 0.08}, "type": {"h1": "wave", "scramble": true}, "marquee": {"on": true, "text": "PLAYABLE ADS ✦ HTML5 ✦ MRAID ✦ 60 FPS ✦ ZERO DEPENDENCY ✦ ONE BUILD, SIX NETWORKS ✦", "speed": 28, "angle": -2, "bg": "#15141a", "ink": "#ffd23f"}, "terminal": {"on": true, "speed": 1, "loop": false}, "counters": {"on": true}, "hud": {"on": true}, "progress": {"on": true, "color": "#ff4d5e"}, "konami": {"on": true}}</script>
+<script src="fx.js" defer></script>
 </head>
 <body>
 <header class="hero">
+  <canvas id="fx-shader" aria-hidden="true"></canvas>
   <div class="wrap">
     <nav style="grid-column:1/-1"><a class="me" href="#">Haroon</a><a href="#demos">Demos</a><a href="#pipeline">Pipeline</a><a href="#contact">Contact</a><button id="lang" type="button">FR</button></nav>
     <div>
@@ -76,9 +80,10 @@ footer{padding:28px 0;color:var(--mute);font-size:14px}
       <div class="row"><a class="btn" href="#contact"><span lang="en">Start a project</span><span lang="fr">Démarrer un projet</span></a><a class="btn ghost" href="#demos"><span lang="en">Play the demos</span><span lang="fr">Jouer aux démos</span></a></div>
       <ul class="nets"><li>AppLovin</li><li>Unity</li><li>ironSource</li><li>Mintegral</li><li>Google Ads</li><li>Meta</li></ul>
     </div>
-    <div class="stack" aria-hidden="true"><div class="phone"><iframe src="crowd-runner/" tabindex="-1" loading="lazy" title=""></iframe></div><div class="phone"><iframe src="merge-garden/" tabindex="-1" loading="lazy" title=""></iframe></div><div class="phone"><iframe src="piggy-pins/" tabindex="-1" loading="lazy" title=""></iframe></div></div>
+    <div class="stack" aria-hidden="true"><div class="stack-in"><div class="phone"><iframe src="crowd-runner/" tabindex="-1" loading="lazy" title=""></iframe></div><div class="phone"><iframe src="merge-garden/" tabindex="-1" loading="lazy" title=""></iframe></div><div class="phone"><iframe src="piggy-pins/" tabindex="-1" loading="lazy" title=""></iframe></div></div></div>
   </div>
 </header>
+<div class="fx-marquee" aria-hidden="true" hidden><div class="fx-track"></div></div>
 <section id="demos"><div class="wrap">
   <h2><span lang="en">Playable demos</span><span lang="fr">Démos jouables</span></h2>
   <div class="cards"><article class="card">
@@ -102,6 +107,7 @@ footer{padding:28px 0;color:var(--mute);font-size:14px}
 <section id="pipeline" class="pipe"><div class="wrap">
   <h2><span lang="en">A production pipeline, not one-off code</span><span lang="fr">Un pipeline de production, pas du code jetable</span></h2>
   <ol class="steps"><li><b><span lang="en">Brief &amp; assets</span><span lang="fr">Brief &amp; assets</span></b><p><span lang="en">Your gameplay video, sprites and store links.</span><span lang="fr">Votre vidéo de gameplay, vos sprites et vos liens stores.</span></p></li><li><b><span lang="en">Skin editor</span><span lang="fr">Éditeur de skin</span></b><p><span lang="en">Art, colours, texts and level layout are tuned live, without code.</span><span lang="fr">Visuels, couleurs, textes et niveau réglés en direct, sans code.</span></p></li><li><b><span lang="en">One build, six networks</span><span lang="fr">Un build, six réseaux</span></b><p><span lang="en">Automatic builds with size and compliance checks for every network.</span><span lang="fr">Builds automatiques avec contrôle de taille et de conformité pour chaque réseau.</span></p></li><li><b><span lang="en">Variants &amp; delivery</span><span lang="fr">Variantes &amp; livraison</span></b><p><span lang="en">A/B variants, a preview page and network-ready files in one zip.</span><span lang="fr">Variantes A/B, page de preview et fichiers prêts par réseau dans un zip.</span></p></li></ol>
+  <div class="fx-term" hidden data-lines="[{&quot;c&quot;: &quot;python tools/pa.py build crowd-runner&quot;}, {&quot;o&quot;: &quot;  web         79 KB   dist/crowd-runner/web.html&quot;}, {&quot;o&quot;: &quot;  mraid       79 KB   dist/crowd-runner/mraid.html&quot;}, {&quot;o&quot;: &quot;  google      80 KB   dist/crowd-runner/google.html&quot;}, {&quot;o&quot;: &quot;  facebook    79 KB   dist/crowd-runner/facebook.html&quot;}, {&quot;o&quot;: &quot;  4 files, 0 errors&quot;, &quot;k&quot;: &quot;ok&quot;}, {&quot;c&quot;: &quot;python tools/pa.py build merge-garden&quot;}, {&quot;o&quot;: &quot;  web         66 KB   dist/merge-garden/web.html&quot;}, {&quot;o&quot;: &quot;  mraid       66 KB   dist/merge-garden/mraid.html&quot;}, {&quot;o&quot;: &quot;  google      66 KB   dist/merge-garden/google.html&quot;}, {&quot;o&quot;: &quot;  facebook    66 KB   dist/merge-garden/facebook.html&quot;}, {&quot;o&quot;: &quot;  4 files, 0 errors&quot;, &quot;k&quot;: &quot;ok&quot;}, {&quot;c&quot;: &quot;python tools/pa.py package crowd-runner&quot;}, {&quot;o&quot;: &quot;  applovin-unity-ironsource-mintegral/  meta/  google/  previews/&quot;, &quot;k&quot;: &quot;dim&quot;}, {&quot;o&quot;: &quot;  Zip: delivery/crowd-runner.zip  ✓ ready for 6 networks&quot;, &quot;k&quot;: &quot;ok&quot;}]"><div class="fx-term-bar"><i></i><i></i><i></i><b>~/playables — zsh</b></div><pre></pre></div>
   <div class="facts">
     <div><strong>6</strong><small><span lang="en">ad networks from a single build</span><span lang="fr">réseaux publicitaires depuis un seul build</span></small></div>
     <div><strong>60–79 KB</strong><small><span lang="en">per demo file, art and font included</span><span lang="fr">par fichier de démo, visuels et police inclus</span></small></div>
