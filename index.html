@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haroon · Playable ads</title>
+<meta name="description" content="HTML5 playable ads for mobile games">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffd23f;--ink:#15141a;--paper:#ffffff;--mute:#5b5a63;--line:#e6e4ea;--hot:#ff4d5e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html[data-l=en] [lang=fr],html[data-l=fr] [lang=en]{display:none}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,4vw)}
+nav{display:flex;align-items:center;gap:22px;padding:18px 0;flex-wrap:wrap}
+nav .me{font:800 20px Archivo,sans-serif;font-stretch:112%;margin-right:auto;text-decoration:none}
+nav a{text-decoration:none;font-weight:600}
+nav button{font:600 14px Inter,sans-serif;border:2px solid var(--ink);background:none;border-radius:99px;padding:6px 12px;cursor:pointer}
+.hero{background:var(--sun)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:40px 64px}
+h1{font:800 clamp(40px,6vw,76px)/1.02 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+h2{font:800 clamp(30px,4vw,46px)/1.05 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0 0 28px}
+.lead{font-size:19px;max-width:34em;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.nets{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.nets li{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(21,20,26,.08)}
+.stack{position:relative;height:min(600px,70vw)}
+.stack .phone{position:absolute;width:44%;top:6%}
+.stack .phone:nth-child(1){left:0;transform:rotate(-7deg)}
+.stack .phone:nth-child(2){left:28%;top:0;z-index:2}
+.stack .phone:nth-child(3){right:0;transform:rotate(7deg)}
+.phone{aspect-ratio:9/19;border-radius:32px;padding:9px;background:var(--ink);box-shadow:0 24px 50px rgba(21,20,26,.28)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:24px;background:#000;display:block}
+section{padding:80px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px}
+.card .phone{max-width:300px;margin-bottom:18px}
+.poster{width:100%;height:100%;border:0;border-radius:24px;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--bg) 70%,#fff),var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;color:#fff;font:800 20px Archivo,sans-serif;font-stretch:112%}
+.poster img{width:42%;border-radius:22%;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.poster span{white-space:nowrap;font-size:17px;padding:10px 18px;border-radius:99px;background:rgba(0,0,0,.35)}
+.poster:hover span,.poster:focus-visible span{background:var(--ink)}
+.card h3{font:800 24px Archivo,sans-serif;font-stretch:112%;margin:0}
+.genre{margin:2px 0 8px;color:var(--hot);font-weight:600}
+.card p{margin:0 0 16px}
+.pipe{background:var(--ink);color:#fff}
+.pipe .btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{padding:24px 22px 24px 0;border-top:4px solid var(--sun);counter-increment:s;position:relative}
+.steps li::before{content:counter(s);font:800 54px/1 Archivo,sans-serif;color:var(--sun);display:block;margin-bottom:14px}
+.steps b{font-size:19px}
+.steps p{color:#c9c8d0;margin:6px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.facts strong{display:block;font:800 clamp(28px,3.4vw,42px)/1 Archivo,sans-serif;font-stretch:112%;color:var(--sun)}
+.facts small{display:block;font:400 16px/1.4 Inter,sans-serif;color:#c9c8d0;margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{padding:14px 0 14px 36px;border-bottom:1px solid var(--line);position:relative}
+.ticks li::before{content:"";position:absolute;left:4px;top:20px;width:16px;height:9px;border-left:3px solid var(--hot);border-bottom:3px solid var(--hot);transform:rotate(-45deg)}
+.contact{background:var(--sun)}
+footer{padding:28px 0;color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stack{height:min(560px,120vw)}}
+@media(max-width:560px){.steps,.facts{grid-template-columns:minmax(0,1fr)}nav{gap:14px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav style="grid-column:1/-1"><a class="me" href="#">Haroon</a><a href="#demos">Demos</a><a href="#pipeline">Pipeline</a><a href="#contact">Contact</a><button id="lang" type="button">FR</button></nav>
+    <div>
+      <h1><span lang="en">HTML5 playable ads for mobile games</span><span lang="fr">Playable ads HTML5 pour jeux mobiles</span></h1>
+      <p class="lead"><span lang="en">Game developer and engineer (Télécom SudParis). I turn your game&#x27;s core loop into a 30-second interactive ad, built once and shipped to every network.</span><span lang="fr">Développeur de jeux et ingénieur Télécom SudParis. Je transforme la boucle de jeu de votre titre en publicité jouable de 30 secondes, construite une fois et livrée sur tous les réseaux.</span></p>
+      <div class="row"><a class="btn" href="#contact"><span lang="en">Start a project</span><span lang="fr">Démarrer un projet</span></a><a class="btn ghost" href="#demos"><span lang="en">Play the demos</span><span lang="fr">Jouer aux démos</span></a></div>
+      <ul class="nets"><li>AppLovin</li><li>Unity</li><li>ironSource</li><li>Mintegral</li><li>Google Ads</li><li>Meta</li></ul>
+    </div>
+    <div class="stack" aria-hidden="true"><div class="phone"><iframe src="crowd-runner/" tabindex="-1" loading="lazy" title=""></iframe></div><div class="phone"><iframe src="merge-garden/" tabindex="-1" loading="lazy" title=""></iframe></div><div class="phone"><iframe src="piggy-pins/" tabindex="-1" loading="lazy" title=""></iframe></div></div>
+  </div>
+</header>
+<section id="demos"><div class="wrap">
+  <h2><span lang="en">Playable demos</span><span lang="fr">Démos jouables</span></h2>
+  <div class="cards"><article class="card">
+  <div class="phone"><button class="poster" type="button" data-src="crowd-runner/" data-title="Crowd Rush" style="--bg:#42b8ff"><img src="crowd-runner/icon.svg" alt=""><span><span lang="en">Tap to play</span><span lang="fr">Touchez pour jouer</span></span></button></div>
+  <h3>Crowd Rush</h3><p class="genre">Crowd runner</p>
+  <p><span lang="en">Steer the crowd, pick the right gates, beat the boss.</span><span lang="fr">Guidez la foule, choisissez les bonnes portes, battez le boss.</span></p>
+  <a class="btn ghost" href="crowd-runner/" target="_blank" rel="noopener"><span lang="en">Play fullscreen</span><span lang="fr">Jouer en plein écran</span></a>
+</article><article class="card">
+  <div class="phone"><button class="poster" type="button" data-src="merge-garden/" data-title="Merge Garden" style="--bg:#6ccf74"><img src="merge-garden/icon.svg" alt=""><span><span lang="en">Tap to play</span><span lang="fr">Touchez pour jouer</span></span></button></div>
+  <h3>Merge Garden</h3><p class="genre">Merge</p>
+  <p><span lang="en">Merge pairs up a 7-step chain to the golden tree.</span><span lang="fr">Fusionnez les paires sur 7 niveaux jusqu&#x27;à l&#x27;arbre doré.</span></p>
+  <a class="btn ghost" href="merge-garden/" target="_blank" rel="noopener"><span lang="en">Play fullscreen</span><span lang="fr">Jouer en plein écran</span></a>
+</article><article class="card">
+  <div class="phone"><button class="poster" type="button" data-src="piggy-pins/" data-title="Piggy Pins" style="--bg:#8fe0e3"><img src="piggy-pins/icon.svg" alt=""><span><span lang="en">Tap to play</span><span lang="fr">Touchez pour jouer</span></span></button></div>
+  <h3>Piggy Pins</h3><p class="genre">Pull the pin</p>
+  <p><span lang="en">Physics puzzle: pull the pins in the right order.</span><span lang="fr">Puzzle physique : tirez les goupilles dans le bon ordre.</span></p>
+  <a class="btn ghost" href="piggy-pins/" target="_blank" rel="noopener"><span lang="en">Play fullscreen</span><span lang="fr">Jouer en plein écran</span></a>
+</article></div>
+  <p style="color:var(--mute);margin-top:28px"><span lang="en">Sample games made for this portfolio.</span><span lang="fr">Jeux fictifs créés pour ce portfolio.</span></p>
+</div></section>
+<section id="pipeline" class="pipe"><div class="wrap">
+  <h2><span lang="en">A production pipeline, not one-off code</span><span lang="fr">Un pipeline de production, pas du code jetable</span></h2>
+  <ol class="steps"><li><b><span lang="en">Brief &amp; assets</span><span lang="fr">Brief &amp; assets</span></b><p><span lang="en">Your gameplay video, sprites and store links.</span><span lang="fr">Votre vidéo de gameplay, vos sprites et vos liens stores.</span></p></li><li><b><span lang="en">Skin editor</span><span lang="fr">Éditeur de skin</span></b><p><span lang="en">Art, colours, texts and level layout are tuned live, without code.</span><span lang="fr">Visuels, couleurs, textes et niveau réglés en direct, sans code.</span></p></li><li><b><span lang="en">One build, six networks</span><span lang="fr">Un build, six réseaux</span></b><p><span lang="en">Automatic builds with size and compliance checks for every network.</span><span lang="fr">Builds automatiques avec contrôle de taille et de conformité pour chaque réseau.</span></p></li><li><b><span lang="en">Variants &amp; delivery</span><span lang="fr">Variantes &amp; livraison</span></b><p><span lang="en">A/B variants, a preview page and network-ready files in one zip.</span><span lang="fr">Variantes A/B, page de preview et fichiers prêts par réseau dans un zip.</span></p></li></ol>
+  <div class="facts">
+    <div><strong>6</strong><small><span lang="en">ad networks from a single build</span><span lang="fr">réseaux publicitaires depuis un seul build</span></small></div>
+    <div><strong>60–79 KB</strong><small><span lang="en">per demo file, art and font included</span><span lang="fr">par fichier de démo, visuels et police inclus</span></small></div>
+    <div><strong><span lang="en">Hours</span><span lang="fr">Heures</span></strong><small><span lang="en">not days, for a new variant or reskin</span><span lang="fr">et non jours, pour une variante ou un reskin</span></small></div>
+  </div>
+</div></section>
+<section><div class="wrap two">
+  <h2><span lang="en">What you get</span><span lang="fr">Ce que vous recevez</span></h2>
+  <ul class="ticks"><li><span lang="en">A playable that recreates your core mechanic with your own art</span><span lang="fr">Un playable qui reproduit votre mécanique avec vos visuels</span></li><li><span lang="en">Builds for AppLovin, Unity, ironSource, Mintegral, Google Ads and Meta</span><span lang="fr">Les builds AppLovin, Unity, ironSource, Mintegral, Google Ads et Meta</span></li><li><span lang="en">Tutorial, fail and win moments, end card with store CTA</span><span lang="fr">Tutoriel, moments d&#x27;échec et de victoire, end card avec CTA store</span></li><li><span lang="en">Portrait and landscape, single self-contained file</span><span lang="fr">Portrait et paysage, un seul fichier autonome</span></li><li><span lang="en">2 to 3 variants for A/B testing</span><span lang="fr">2 à 3 variantes pour vos A/B tests</span></li></ul>
+</div></section>
+<section id="contact" class="contact"><div class="wrap">
+  <h2><span lang="en">Send me your game</span><span lang="fr">Envoyez-moi votre jeu</span></h2>
+  <p class="lead"><span lang="en">A gameplay video, your assets and store links are enough to start.</span><span lang="fr">Une vidéo de gameplay, vos assets et vos liens stores suffisent pour démarrer.</span></p>
+  <div class="row"></div>
+</div></section>
+<footer><div class="wrap">© Haroon</div></footer>
+<script>
+{
+const root=document.documentElement,btn=document.getElementById('lang');
+const set=l=>{root.dataset.l=l;root.lang=l;btn.textContent=l==='en'?'FR':'EN';try{localStorage.setItem('l',l)}catch(e){}};
+let l='en';try{l=localStorage.getItem('l')||(navigator.language||'').slice(0,2)}catch(e){}
+set(l==='fr'?'fr':'en');
+btn.onclick=()=>set(root.dataset.l==='en'?'fr':'en');
+for(const p of document.querySelectorAll('.poster'))p.onclick=()=>{const f=document.createElement('iframe');f.src=p.dataset.src;f.title=p.dataset.title;f.allow='autoplay';p.replaceWith(f)};
+}
+</script>
+</body>
+</html>
